@@ -6,6 +6,8 @@
 
 > **Rewrite the score, reshape the script.**
 
+**Play Live:** https://playrescore.vercel.app
+
 **Rescore** is a web-based football strategy and logic puzzle game (100% client-side, zero backend required). Every scenario starts from **real-life historical scores** of an international tournament. Your mission is to rewrite group-stage and knockout match scores to satisfy every objective while keeping your **Reality Cost** within budget.
 
 ---
