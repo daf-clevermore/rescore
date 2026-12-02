@@ -1,0 +1,17 @@
+{
+  "name": "Rescore",
+  "short_name": "Rescore",
+  "description": "Rewrite the score, reshape the script — Football score-rewriting strategy & logic puzzle.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101615",
+  "theme_color": "#101615",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

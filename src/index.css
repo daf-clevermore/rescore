@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Palet Resmi Rescore */
+  --color-pitch-950: #101615;
+  --color-pitch-900: #16201e;
+  --color-pitch-850: #1b2825;
+  --color-pitch-800: #243431;
+  --color-pitch-700: #324844;
+  --color-pitch-50: #f3f7f5;
+  --color-pitch-100: #e7efeb;
+  --color-pitch-200: #d3e0da;
+
+  --color-lime-electric: #c5f65c;
+  --color-lime-hover: #d5f985;
+  --color-lime-ink: #3d6300;
+
+  --color-upset-amber: #ffc36b;
+  --color-upset-ink: #995a00;
+
+  --color-danger-red: #ff8e83;
+  --color-danger-ink: #b8372c;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f3f7f5;
+    color: #101615;
+  }
+
+  html.dark {
+    background-color: #101615;
+    color: #eef4f1;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pitch-backdrop {
+  background-image:
+    radial-gradient(60% 40% at 50% -10%, rgba(197, 246, 92, 0.16), transparent 70%),
+    radial-gradient(35% 30% at 92% 10%, rgba(255, 195, 107, 0.1), transparent 70%);
+}
+
+html.dark .pitch-backdrop {
+  background-image:
+    radial-gradient(60% 38% at 50% -10%, rgba(197, 246, 92, 0.11), transparent 70%),
+    radial-gradient(35% 28% at 92% 8%, rgba(255, 195, 107, 0.06), transparent 70%);
+}
+
+/* Scrollbar minimalis adaptif */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5d4cd;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9fb4aa;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #243431;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #324844;
+}

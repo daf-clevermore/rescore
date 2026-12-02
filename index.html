@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101615" />
+    <meta
+      name="description"
+      content="Rescore — Rewrite the score, reshape the script. Adjust real-life football tournament scores to hit wild objectives without blowing your Reality Cost."
+    />
+    <meta property="og:title" content="Rescore — Rewrite the score, reshape the script" />
+    <meta
+      property="og:description"
+      content="Football strategy & logic puzzle. Rewrite real-life match scores to satisfy group & knockout constraints with the lowest Reality Cost."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Rescore — Rewrite the score, reshape the script" />
+    <meta
+      name="twitter:description"
+      content="Rewrite real-life football tournament scores and reshape history with the smallest Reality Cost."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+    <title>Rescore — Rewrite the score, reshape the script</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rescoreThemeV1');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          var root = document.documentElement;
+          if (theme === 'dark') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#101615' : '#f3f7f5');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-pitch-50 text-pitch-950 antialiased selection:bg-lime-electric/40 selection:text-pitch-950 dark:bg-pitch-950 dark:text-zinc-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
