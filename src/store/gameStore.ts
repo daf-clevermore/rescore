@@ -89,14 +89,13 @@ function saveCoinsToStorage(coins: number) {
 }
 
 function loadSavedLanguage(): Language {
-  if (typeof window === 'undefined') return 'id';
+  if (typeof window === 'undefined') return 'en';
   try {
     const raw = window.localStorage.getItem(languageStorageKey);
     if (raw === 'en' || raw === 'id') return raw;
-    const browserLang = window.navigator.language?.toLowerCase() ?? 'id';
-    return browserLang.startsWith('id') ? 'id' : 'en';
+    return 'en';
   } catch {
-    return 'id';
+    return 'en';
   }
 }
 
