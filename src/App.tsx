@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   Check,
   Flag,
@@ -38,6 +38,7 @@ function App() {
   const theme = useGameStore(state => state.theme);
   const hasSurrendered = useGameStore(state => state.hasSurrendered);
   const selectScenario = useGameStore(state => state.selectScenario);
+  const exitScenario = useGameStore(state => state.exitScenario);
   const setActiveGroupTab = useGameStore(state => state.setActiveGroupTab);
   const adjustScore = useGameStore(state => state.adjustScore);
   const resetMatch = useGameStore(state => state.resetMatch);
@@ -67,27 +68,101 @@ function App() {
     document.documentElement.lang = language;
   }, [language]);
 
+  const prevScenarioIdRef = useRef<string | null>(null);
+  const isFromPopStateRef = useRef(false);
+  const ignoreNextPopStateRef = useRef(false);
+
   // Baca deep-link skenario (?s=<scenarioId>) saat pertama kali dibuka
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const linkedScenarioId = params.get('s');
     if (linkedScenarioId && scenariosMap[linkedScenarioId]) {
+      // Letakkan entri Main Menu di bawah stack agar tombol Back HP kembali ke daftar skenario
+      const homeUrl = new URL(window.location.href);
+      homeUrl.searchParams.delete('s');
+      window.history.replaceState(
+        null,
+        '',
+        `${homeUrl.pathname}${homeUrl.search}${homeUrl.hash}`,
+      );
       selectScenario(linkedScenarioId);
     }
   }, [selectScenario]);
 
-  // Sinkronkan query param ?s=<scenarioId> dengan skenario aktif agar mudah di-share
+  // Tangani tombol Back / Forward fisik browser & gesture back di HP
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const handlePopState = () => {
+      if (ignoreNextPopStateRef.current) {
+        ignoreNextPopStateRef.current = false;
+        return;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const targetScenarioId = params.get('s');
+      const currentActiveId = useGameStore.getState().activeScenarioId;
+
+      if (targetScenarioId && scenariosMap[targetScenarioId]) {
+        if (currentActiveId !== targetScenarioId) {
+          isFromPopStateRef.current = true;
+          selectScenario(targetScenarioId);
+        }
+      } else if (currentActiveId !== null) {
+        isFromPopStateRef.current = true;
+        exitScenario();
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [selectScenario, exitScenario]);
+
+  // Sinkronkan history browser & query param ?s=<scenarioId> dengan skenario aktif
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const prevScenarioId = prevScenarioIdRef.current;
+    prevScenarioIdRef.current = activeScenarioId;
+
+    if (activeScenarioId) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    if (isFromPopStateRef.current) {
+      isFromPopStateRef.current = false;
+      return;
+    }
+
     const url = new URL(window.location.href);
+
     if (activeScenarioId) {
       url.searchParams.set('s', activeScenarioId);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    } else {
-      url.searchParams.delete('s');
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+      const historyState = { rescoreInLevel: true, scenarioId: activeScenarioId };
+
+      if (prevScenarioId === null) {
+        // Masuk dari Main Menu ke level -> pushState agar tombol Back HP kembali ke Main Menu
+        window.history.pushState(historyState, '', nextUrl);
+      } else {
+        // Pindah langsung antar level (Next Scenario) -> replaceState agar Back tetap ke Main Menu
+        window.history.replaceState(historyState, '', nextUrl);
+      }
+    } else if (prevScenarioId !== null) {
+      // Keluar dari level lewat tombol UI Back
+      const currentHistoryState = window.history.state as {
+        rescoreInLevel?: boolean;
+      } | null;
+      if (currentHistoryState?.rescoreInLevel) {
+        ignoreNextPopStateRef.current = true;
+        window.history.back();
+      } else {
+        url.searchParams.delete('s');
+        window.history.replaceState(
+          null,
+          '',
+          `${url.pathname}${url.search}${url.hash}`,
+        );
+      }
     }
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
   }, [activeScenarioId]);
 
   // Keyboard shortcuts Ctrl+Z / Ctrl+Y untuk Undo/Redo
