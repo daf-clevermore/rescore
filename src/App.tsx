@@ -159,10 +159,10 @@ function App() {
         : t.ctaOverBudget(Math.abs(realityCost.remainingBudget));
 
   return (
-    <div className="pitch-backdrop min-h-screen bg-pitch-50 pb-24 text-pitch-950 dark:bg-pitch-950 dark:text-zinc-100">
+    <div className="pitch-backdrop min-h-screen overflow-x-clip bg-pitch-50 pb-24 text-pitch-950 dark:bg-pitch-950 dark:text-zinc-100">
       <TopBar />
 
-      <main className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+      <main className="mx-auto max-w-6xl px-3 pt-4 sm:px-6">
         {/* Banner Panduan Interaktif khusus Tutorial Level */}
         {isTutorial && (
           <div className="mb-4 flex items-center gap-2.5 rounded-2xl border border-lime-ink/25 bg-lime-electric/20 px-3.5 py-2.5 text-xs text-pitch-950 dark:border-lime-electric/35 dark:bg-lime-electric/10 dark:text-lime-electric">
@@ -262,7 +262,7 @@ function App() {
           currentStandings && (
             <div className="grid gap-4 lg:grid-cols-12 lg:items-start">
               {/* Mobile: Live Standings di atas | Desktop: di kolom kanan (sticky) */}
-              <div className="order-1 lg:sticky lg:top-40 lg:order-2 lg:col-span-4">
+              <div className="order-1 min-w-0 lg:sticky lg:top-44 lg:order-2 lg:col-span-4">
                 <LiveStandings
                   groupStandings={currentStandings}
                   teamsMap={teamsMap}
@@ -277,7 +277,7 @@ function App() {
               </div>
 
               {/* Mobile: Match Cards di bawah | Desktop: di kolom kiri */}
-              <div className="order-2 lg:order-1 lg:col-span-8">
+              <div className="order-2 min-w-0 lg:order-1 lg:col-span-8">
                 <MatchList
                   group={currentGroup}
                   teamsMap={teamsMap}

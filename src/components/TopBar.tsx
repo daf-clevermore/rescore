@@ -113,11 +113,11 @@ const TopBar: React.FC = () => {
     (economyConfig.isDevFreeMode || rescoreCoins >= economyConfig.autoResolvePrice);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-pitch-200 bg-white/90 backdrop-blur-md dark:border-pitch-800 dark:bg-pitch-950/92">
-      <div className="mx-auto max-w-6xl px-4 py-2.5 sm:px-6">
-        {/* Baris 1: Navigasi, Judul + Tooltip Deskripsi, dan Aksi Cepat */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+    <header className="sticky top-0 z-30 border-b border-pitch-200 bg-white/92 backdrop-blur-md dark:border-pitch-800 dark:bg-pitch-950/92">
+      <div className="mx-auto max-w-6xl px-3 py-2.5 sm:px-6">
+        {/* Baris 1: Back + Judul Level sejajar dengan Saldo Koin di kanan */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-1 items-center gap-2">
             <button
               type="button"
               onClick={exitScenario}
@@ -128,8 +128,8 @@ const TopBar: React.FC = () => {
               <ArrowLeft className="h-4 w-4" />
             </button>
 
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
                 <h1 className="truncate text-sm font-semibold tracking-tight text-pitch-950 dark:text-zinc-100 sm:text-base">
                   {localized.title}
                 </h1>
@@ -159,105 +159,52 @@ const TopBar: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-1.5">
-            {/* Saldo Koin */}
-            <div
-              title={t.coinLabel}
-              className="flex h-8 items-center gap-1 rounded-lg border border-upset-ink/25 bg-upset-amber/25 px-2 text-xs dark:border-upset-amber/35 dark:bg-upset-amber/12"
-            >
-              <Coins className="h-3.5 w-3.5 text-upset-ink dark:text-upset-amber" />
-              <span className="font-mono-num font-semibold text-upset-ink dark:text-upset-amber">
-                {rescoreCoins}
-              </span>
-            </div>
+          {/* Saldo Koin sejajar dengan judul level */}
+          <div
+            title={t.coinLabel}
+            className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-upset-ink/25 bg-upset-amber/25 px-2.5 text-xs dark:border-upset-amber/35 dark:bg-upset-amber/12"
+          >
+            <Coins className="h-3.5 w-3.5 text-upset-ink dark:text-upset-amber" />
+            <span className="font-mono-num font-bold text-upset-ink dark:text-upset-amber">
+              {rescoreCoins}
+            </span>
+          </div>
+        </div>
 
-            {/* Auto-Resolve (Koin) */}
-            {!isTutorial && (
-              <button
-                type="button"
-                onClick={() => autoResolveScenario()}
-                disabled={!canAffordResolve}
-                title={
-                  canAffordResolve
-                    ? t.resolveTooltip(economyConfig.autoResolvePrice, t.coinLabel)
-                    : t.resolveInsufficientCoins(economyConfig.autoResolvePrice, t.coinLabel)
-                }
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-lime-ink/30 bg-lime-electric/25 px-2 text-xs font-semibold text-lime-ink transition hover:bg-lime-electric/40 disabled:cursor-not-allowed disabled:opacity-40 dark:border-lime-electric/40 dark:bg-lime-electric/12 dark:text-lime-electric dark:hover:bg-lime-electric/20"
-              >
-                <Wand2 className="h-3.5 w-3.5" />
-                <span className="hidden md:inline">{t.resolveButton}</span>
-                <span className="font-mono-num text-[10px] font-bold text-upset-ink dark:text-upset-amber">
-                  {economyConfig.autoResolvePrice}
-                </span>
-              </button>
-            )}
-
-            {/* Surrender (Gratis, Reveal Jawaban tanpa Koin) */}
-            {!isTutorial && !hasSurrendered && !hasAutoResolved && (
-              <button
-                type="button"
-                onClick={openSurrenderModal}
-                title={t.surrenderTooltip}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-danger-ink/30 bg-danger-red/20 px-2 text-xs font-semibold text-danger-ink transition hover:bg-danger-red/30 dark:border-danger-red/35 dark:bg-danger-red/12 dark:text-danger-red dark:hover:bg-danger-red/20"
-              >
-                <Flag className="h-3.5 w-3.5" />
-                <span className="hidden md:inline">{t.surrenderButton}</span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={undo}
-              disabled={historyIndex <= 0}
-              title={t.undoTooltip}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 disabled:cursor-not-allowed disabled:opacity-35 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40"
-            >
-              <Undo2 className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={redo}
-              disabled={historyIndex >= historyLength - 1}
-              title={t.redoTooltip}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 disabled:cursor-not-allowed disabled:opacity-35 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40"
-            >
-              <Redo2 className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={resetScenario}
-              disabled={hasAutoResolved}
-              title={
-                hasAutoResolved ? t.resetDisabledAutoResolveTooltip : t.resetTooltip
-              }
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 disabled:cursor-not-allowed disabled:opacity-35 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-            </button>
-
-            <button
-              type="button"
-              onClick={openHowToPlayModal}
-              title={t.howToPlay}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40"
-            >
-              <HelpCircle className="h-3.5 w-3.5 text-lime-ink dark:text-lime-electric" />
-            </button>
-
+        {/* Baris 2: Kiri = Preferensi (Bahasa, Suara, Tema, Bantuan) | Kanan = Aksi Gameplay (Resolve, Surrender, Undo, Redo, Reset) */}
+        <div className="mt-2 flex items-center justify-between gap-2">
+          {/* Kiri: Bahasa, Suara, Tema, Cara Main */}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <button
               type="button"
               onClick={toggleLanguage}
               title={t.switchLanguageLabel}
-              className="font-mono-num flex h-8 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 px-2 text-[11px] font-bold text-pitch-950 transition hover:border-lime-ink/40 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40"
+              aria-label={t.switchLanguageLabel}
+              className="font-mono-num flex h-7 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 px-1.5 text-[10px] font-bold text-pitch-950 transition hover:border-lime-ink/40 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40 sm:h-8 sm:px-2 sm:text-[11px]"
             >
               {language.toUpperCase()}
             </button>
 
             <button
               type="button"
+              onClick={toggleSound}
+              title={soundEnabled ? t.toggleSoundOff : t.toggleSoundOn}
+              aria-label={soundEnabled ? t.toggleSoundOff : t.toggleSoundOn}
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40 sm:h-8 sm:w-8"
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-3.5 w-3.5" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={toggleTheme}
               title={theme === 'dark' ? t.toggleLightMode : t.toggleDarkMode}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40"
+              aria-label={theme === 'dark' ? t.toggleLightMode : t.toggleDarkMode}
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40 sm:h-8 sm:w-8"
             >
               {theme === 'dark' ? (
                 <Sun className="h-3.5 w-3.5 text-upset-amber" />
@@ -268,41 +215,109 @@ const TopBar: React.FC = () => {
 
             <button
               type="button"
-              onClick={toggleSound}
-              title={soundEnabled ? t.toggleSoundOff : t.toggleSoundOn}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40"
+              onClick={openHowToPlayModal}
+              title={t.howToPlay}
+              aria-label={t.howToPlay}
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40 sm:h-8 sm:w-8"
             >
-              {soundEnabled ? (
-                <Volume2 className="h-3.5 w-3.5" />
-              ) : (
-                <VolumeX className="h-3.5 w-3.5 text-zinc-400 dark:text-zinc-500" />
-              )}
+              <HelpCircle className="h-3.5 w-3.5 text-lime-ink dark:text-lime-electric" />
+            </button>
+          </div>
+
+          {/* Kanan: Resolve, Surrender, Undo, Redo, Reset */}
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+            {!isTutorial && (
+              <button
+                type="button"
+                onClick={() => autoResolveScenario()}
+                disabled={!canAffordResolve}
+                title={
+                  canAffordResolve
+                    ? t.resolveTooltip(economyConfig.autoResolvePrice, t.coinLabel)
+                    : t.resolveInsufficientCoins(economyConfig.autoResolvePrice, t.coinLabel)
+                }
+                className="inline-flex h-7 items-center gap-1 rounded-lg border border-lime-ink/30 bg-lime-electric/25 px-1.5 text-[11px] font-semibold text-lime-ink transition hover:bg-lime-electric/40 disabled:cursor-not-allowed disabled:opacity-40 dark:border-lime-electric/40 dark:bg-lime-electric/12 dark:text-lime-electric dark:hover:bg-lime-electric/20 sm:h-8 sm:px-2 sm:text-xs"
+              >
+                <Wand2 className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{t.resolveButton}</span>
+                <span className="font-mono-num text-[10px] font-bold text-upset-ink dark:text-upset-amber">
+                  {economyConfig.autoResolvePrice}
+                </span>
+              </button>
+            )}
+
+            {!isTutorial && !hasSurrendered && !hasAutoResolved && (
+              <button
+                type="button"
+                onClick={openSurrenderModal}
+                title={t.surrenderTooltip}
+                aria-label={t.surrenderButton}
+                className="inline-flex h-7 items-center gap-1 rounded-lg border border-danger-ink/30 bg-danger-red/20 px-1.5 text-[11px] font-semibold text-danger-ink transition hover:bg-danger-red/30 dark:border-danger-red/35 dark:bg-danger-red/12 dark:text-danger-red dark:hover:bg-danger-red/20 sm:h-8 sm:px-2 sm:text-xs"
+              >
+                <Flag className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{t.surrenderButton}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={undo}
+              disabled={historyIndex <= 0}
+              title={t.undoTooltip}
+              aria-label={t.undoTooltip}
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 disabled:cursor-not-allowed disabled:opacity-35 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40 sm:h-8 sm:w-8"
+            >
+              <Undo2 className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={redo}
+              disabled={historyIndex >= historyLength - 1}
+              title={t.redoTooltip}
+              aria-label={t.redoTooltip}
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 disabled:cursor-not-allowed disabled:opacity-35 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40 sm:h-8 sm:w-8"
+            >
+              <Redo2 className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={resetScenario}
+              disabled={hasAutoResolved}
+              title={
+                hasAutoResolved ? t.resetDisabledAutoResolveTooltip : t.resetTooltip
+              }
+              aria-label={
+                hasAutoResolved ? t.resetDisabledAutoResolveTooltip : t.resetTooltip
+              }
+              className="flex h-7 w-7 items-center justify-center rounded-lg border border-pitch-200 bg-pitch-50 text-pitch-950 transition hover:border-lime-ink/40 disabled:cursor-not-allowed disabled:opacity-35 dark:border-pitch-800 dark:bg-pitch-900 dark:text-zinc-200 dark:hover:border-lime-electric/40 sm:h-8 sm:w-8"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
 
-        {/* Baris 2: Reality Cost Bar + Indikator Bintang */}
+        {/* Baris 3: Reality Cost Bar + Indikator Bintang */}
         <motion.div
           key={realityCost.isOverBudget ? `over-${realityCost.totalCost}` : 'ok'}
           animate={
             realityCost.isOverBudget ? { x: [0, -4, 4, -3, 3, 0] } : { x: 0 }
           }
           transition={{ duration: 0.3 }}
-          className="mt-2.5 rounded-xl border border-pitch-200 bg-pitch-50/90 px-3 py-2 dark:border-pitch-800 dark:bg-pitch-900/85"
+          className="mt-2 rounded-xl border border-pitch-200 bg-pitch-50/90 px-3 py-2 dark:border-pitch-800 dark:bg-pitch-900/85"
         >
           <div className="flex items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2">
+            <div className="flex min-w-0 items-center gap-1.5">
               <span className="font-medium text-zinc-600 dark:text-zinc-400">
                 {t.realityCostLabel}
               </span>
               {realityCost.isOverBudget && (
-                <span className="rounded bg-danger-red/25 px-1.5 py-0.5 text-[10px] font-bold text-danger-ink dark:bg-danger-red/18 dark:text-danger-red">
+                <span className="truncate rounded bg-danger-red/25 px-1.5 py-0.5 text-[10px] font-bold text-danger-ink dark:bg-danger-red/18 dark:text-danger-red">
                   {t.overBudgetLabel(Math.abs(realityCost.remainingBudget))}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2.5">
               <Tooltip
                 align="right"
                 content={t.starThresholdsTooltip(
@@ -348,7 +363,7 @@ const TopBar: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Baris 3: Objective Tracker Ringkas */}
+        {/* Baris 4: Objective Tracker Ringkas */}
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           {visibleObjectives.map(obj => {
             const tierMeta = constraintTierMeta[obj.tier];
@@ -363,7 +378,7 @@ const TopBar: React.FC = () => {
             return (
               <div
                 key={obj.objectiveId}
-                className={`flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs transition ${
+                className={`flex max-w-full items-center gap-1.5 rounded-lg border px-2 py-1 text-xs transition ${
                   obj.passed
                     ? 'border-lime-ink/30 bg-lime-electric/22 text-pitch-950 dark:border-lime-electric/40 dark:bg-lime-electric/12 dark:text-lime-electric'
                     : 'border-pitch-200 bg-pitch-50 text-zinc-700 dark:border-pitch-800 dark:bg-pitch-900/75 dark:text-zinc-300'
@@ -376,13 +391,13 @@ const TopBar: React.FC = () => {
                 )}
                 <span
                   title={t.tierTooltip(tierMeta.label)}
-                  className={`font-mono-num rounded border px-1 py-0.5 text-[9px] font-bold leading-none ${tierMeta.badgeClassName}`}
+                  className={`font-mono-num shrink-0 rounded border px-1 py-0.5 text-[9px] font-bold leading-none ${tierMeta.badgeClassName}`}
                 >
                   {tierMeta.code}
                 </span>
-                <span className="font-medium">{displayLabel}</span>
+                <span className="truncate font-medium">{displayLabel}</span>
                 <span
-                  className={`hidden text-[11px] sm:inline ${
+                  className={`hidden shrink-0 text-[11px] sm:inline ${
                     obj.passed
                       ? 'text-lime-ink/85 dark:text-lime-electric/80'
                       : 'text-zinc-500'

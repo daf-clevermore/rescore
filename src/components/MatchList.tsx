@@ -141,28 +141,28 @@ const CompactMatchCard: React.FC<{
       </div>
 
       {/* Baris tunggal padat */}
-      <div className="flex items-center justify-between gap-1.5">
+      <div className="flex items-center justify-between gap-1 sm:gap-1.5">
         <div
-          className="flex min-w-0 items-center gap-1.5"
+          className="flex min-w-0 items-center gap-1 sm:gap-1.5"
           title={homeTeam?.name ?? match.home}
         >
           <TeamFlag teamId={match.home} size="sm" />
-          <span className="font-mono-num text-xs font-bold tracking-tight text-pitch-950 dark:text-zinc-100">
+          <span className="font-mono-num text-[11px] font-bold tracking-tight text-pitch-950 dark:text-zinc-100 sm:text-xs">
             {match.home}
           </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
           <button
             type="button"
             onClick={() => onAdjustScore(match.id, 'home', -1)}
             disabled={isLocked || score.homeScore <= 0}
             aria-label={`-1 ${match.home}`}
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 hover:bg-lime-electric/20 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 dark:hover:text-lime-electric"
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 hover:bg-lime-electric/20 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 dark:hover:text-lime-electric sm:h-7 sm:w-7"
           >
             <Minus className="h-3 w-3" />
           </button>
-          <span className="font-mono-num w-5 text-center text-sm font-bold text-pitch-950 dark:text-zinc-100">
+          <span className="font-mono-num w-4 text-center text-xs font-bold text-pitch-950 dark:text-zinc-100 sm:w-5 sm:text-sm">
             {score.homeScore}
           </span>
           <button
@@ -170,7 +170,7 @@ const CompactMatchCard: React.FC<{
             onClick={() => onAdjustScore(match.id, 'home', 1)}
             disabled={isLocked || score.homeScore >= 15}
             aria-label={`+1 ${match.home}`}
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 hover:bg-lime-electric/20 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 dark:hover:text-lime-electric"
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 hover:bg-lime-electric/20 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 dark:hover:text-lime-electric sm:h-7 sm:w-7"
           >
             <Plus className="h-3 w-3" />
           </button>
@@ -182,11 +182,11 @@ const CompactMatchCard: React.FC<{
             onClick={() => onAdjustScore(match.id, 'away', -1)}
             disabled={isLocked || score.awayScore <= 0}
             aria-label={`-1 ${match.away}`}
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 hover:bg-lime-electric/20 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 dark:hover:text-lime-electric"
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 hover:bg-lime-electric/20 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 dark:hover:text-lime-electric sm:h-7 sm:w-7"
           >
             <Minus className="h-3 w-3" />
           </button>
-          <span className="font-mono-num w-5 text-center text-sm font-bold text-pitch-950 dark:text-zinc-100">
+          <span className="font-mono-num w-4 text-center text-xs font-bold text-pitch-950 dark:text-zinc-100 sm:w-5 sm:text-sm">
             {score.awayScore}
           </span>
           <button
@@ -194,17 +194,17 @@ const CompactMatchCard: React.FC<{
             onClick={() => onAdjustScore(match.id, 'away', 1)}
             disabled={isLocked || score.awayScore >= 15}
             aria-label={`+1 ${match.away}`}
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 hover:bg-lime-electric/20 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 dark:hover:text-lime-electric"
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 hover:bg-lime-electric/20 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 dark:hover:text-lime-electric sm:h-7 sm:w-7"
           >
             <Plus className="h-3 w-3" />
           </button>
         </div>
 
         <div
-          className="flex min-w-0 items-center justify-end gap-1.5"
+          className="flex min-w-0 items-center justify-end gap-1 sm:gap-1.5"
           title={awayTeam?.name ?? match.away}
         >
-          <span className="font-mono-num text-xs font-bold tracking-tight text-pitch-950 dark:text-zinc-100">
+          <span className="font-mono-num text-[11px] font-bold tracking-tight text-pitch-950 dark:text-zinc-100 sm:text-xs">
             {match.away}
           </span>
           <TeamFlag teamId={match.away} size="sm" />
@@ -261,7 +261,7 @@ const MatchList: React.FC<MatchListProps> = ({
   ).sort((a, b) => a - b);
 
   return (
-    <div className="space-y-2.5">
+    <div className="min-w-0 space-y-2.5">
       {group.isLocked && (
         <div className="flex items-center gap-2 rounded-xl border border-pitch-200 bg-pitch-100/80 px-3 py-2 text-xs text-zinc-600 dark:border-pitch-800 dark:bg-pitch-900/70 dark:text-zinc-400">
           <Lock className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />

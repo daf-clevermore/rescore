@@ -56,8 +56,8 @@ const ScenarioSelectScreen: React.FC = () => {
   const tutorialDone = Boolean(progressByScenarioId[tutorialScenarioId]?.completed);
 
   return (
-    <div className="pitch-backdrop min-h-screen bg-pitch-50 text-pitch-950 dark:bg-pitch-950 dark:text-zinc-100">
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="pitch-backdrop min-h-screen overflow-x-clip bg-pitch-50 text-pitch-950 dark:bg-pitch-950 dark:text-zinc-100">
+      <div className="mx-auto max-w-4xl px-3.5 py-6 sm:px-6 sm:py-12">
         {/* Header */}
         <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div>

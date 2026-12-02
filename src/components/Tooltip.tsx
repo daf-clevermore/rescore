@@ -28,7 +28,7 @@ const Tooltip: React.FC<TooltipProps> = ({ content, children, align = 'left' }) 
       {open && (
         <div
           role="tooltip"
-          className={`pointer-events-none absolute top-full z-50 mt-2 w-72 max-w-[85vw] rounded-xl border border-pitch-200 bg-white/95 px-3 py-2 text-left text-xs leading-relaxed font-normal text-zinc-700 shadow-xl backdrop-blur-md dark:border-pitch-700 dark:bg-pitch-900/95 dark:text-zinc-200 sm:w-80 ${alignClassMap[align]}`}
+          className={`pointer-events-none absolute top-full z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-pitch-200 bg-white/95 px-3 py-2 text-left text-xs leading-relaxed font-normal text-zinc-700 shadow-xl backdrop-blur-md dark:border-pitch-700 dark:bg-pitch-900/95 dark:text-zinc-200 sm:w-80 ${alignClassMap[align]}`}
         >
           {content}
         </div>

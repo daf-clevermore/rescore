@@ -73,9 +73,9 @@ const KnockoutMatchCard: React.FC<{
         )}
       </div>
 
-      <div className="flex items-center justify-between gap-1.5">
+      <div className="flex items-center justify-between gap-1 sm:gap-1.5">
         <div
-          className="flex min-w-0 items-center gap-1.5"
+          className="flex min-w-0 items-center gap-1 sm:gap-1.5"
           title={homeTeam?.name ?? match.homeLabel}
         >
           {homeTeam ? (
@@ -84,7 +84,7 @@ const KnockoutMatchCard: React.FC<{
             <span className="h-3.5 w-5 shrink-0 rounded-[3px] bg-pitch-200 dark:bg-pitch-800" />
           )}
           <span
-            className={`truncate text-xs font-bold ${
+            className={`truncate text-[11px] font-bold sm:text-xs ${
               homeTeam
                 ? match.winnerTeamId === homeTeam.id
                   ? 'font-mono-num text-lime-ink dark:text-lime-electric'
@@ -96,23 +96,23 @@ const KnockoutMatchCard: React.FC<{
           </span>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
           <button
             type="button"
             disabled={!isReady || match.homeScore <= 0}
             onClick={() => onAdjustScore(match.id, 'home', -1)}
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40"
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 sm:h-7 sm:w-7"
           >
             <Minus className="h-3 w-3" />
           </button>
-          <span className="font-mono-num w-5 text-center text-sm font-bold text-pitch-950 dark:text-zinc-100">
+          <span className="font-mono-num w-4 text-center text-xs font-bold text-pitch-950 dark:text-zinc-100 sm:w-5 sm:text-sm">
             {isReady ? match.homeScore : '-'}
           </span>
           <button
             type="button"
             disabled={!isReady || match.homeScore >= 15}
             onClick={() => onAdjustScore(match.id, 'home', 1)}
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40"
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 sm:h-7 sm:w-7"
           >
             <Plus className="h-3 w-3" />
           </button>
@@ -123,29 +123,29 @@ const KnockoutMatchCard: React.FC<{
             type="button"
             disabled={!isReady || match.awayScore <= 0}
             onClick={() => onAdjustScore(match.id, 'away', -1)}
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40"
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 sm:h-7 sm:w-7"
           >
             <Minus className="h-3 w-3" />
           </button>
-          <span className="font-mono-num w-5 text-center text-sm font-bold text-pitch-950 dark:text-zinc-100">
+          <span className="font-mono-num w-4 text-center text-xs font-bold text-pitch-950 dark:text-zinc-100 sm:w-5 sm:text-sm">
             {isReady ? match.awayScore : '-'}
           </span>
           <button
             type="button"
             disabled={!isReady || match.awayScore >= 15}
             onClick={() => onAdjustScore(match.id, 'away', 1)}
-            className="flex h-7 w-7 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40"
+            className="flex h-6 w-6 items-center justify-center rounded-md border border-pitch-200 bg-pitch-50 text-pitch-950 transition active:scale-95 hover:border-lime-ink/40 disabled:opacity-30 dark:border-pitch-800 dark:bg-pitch-950 dark:text-zinc-300 dark:hover:border-lime-electric/40 sm:h-7 sm:w-7"
           >
             <Plus className="h-3 w-3" />
           </button>
         </div>
 
         <div
-          className="flex min-w-0 items-center justify-end gap-1.5"
+          className="flex min-w-0 items-center justify-end gap-1 sm:gap-1.5"
           title={awayTeam?.name ?? match.awayLabel}
         >
           <span
-            className={`truncate text-xs font-bold ${
+            className={`truncate text-[11px] font-bold sm:text-xs ${
               awayTeam
                 ? match.winnerTeamId === awayTeam.id
                   ? 'font-mono-num text-lime-ink dark:text-lime-electric'
