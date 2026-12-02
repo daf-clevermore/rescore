@@ -6,107 +6,107 @@
 
 > **Rewrite the score, reshape the script.**
 
-**Rescore** adalah game strategi & *logic puzzle* sepak bola berbasis web (100% *client-side*, tanpa *backend*). Setiap skenario dimulai dari **skor asli *real-life*** sebuah turnamen internasional. Tugasmu adalah memanipulasi skor fase grup hingga babak gugur untuk memenuhi seluruh objektif tanpa membuat **Reality Cost** melebihi *budget*.
+**Rescore** is a web-based football strategy and logic puzzle game (100% client-side, zero backend required). Every scenario starts from **real-life historical scores** of an international tournament. Your mission is to rewrite group-stage and knockout match scores to satisfy every objective while keeping your **Reality Cost** within budget.
 
 ---
 
-## Fitur Utama
+## Key Features
 
-- **16 Skenario Internasional + Tutorial Interaktif (1 Menit):** Meliputi 6 tingkat kesulitan (*Beginner*, *Rookie*, *Skilled*, *Pro*, *Expert*, dan *Reality-Changer*) dari Kualifikasi Piala Dunia 2026 (6 tim, 30 laga), Piala Dunia 2022, Piala Dunia 2018, Euro 2024, AFC Asian Cup 2023, Copa America 2024, AFCON 2023, dan CONCACAF Gold Cup 2023.
-- **Sistem Reality Cost Dinamis:** Skor asli *real-life* bernilai `0` Cost. Perubahan skor dihitung dari:
-  - **Upset / Draw Cost** berdasarkan selisih peringkat FIFA (termasuk adu penalti babak gugur).
-  - **Margin Tax** untuk skor ekstrem (> 3 gol) dan pengali margin *underdog*.
-  - **History Shift Cost** berdasarkan deviasi gol dari skor asli ($\Delta\text{Gol} \times 3$).
-- **5-Tier Constraint Engine (65 Tipe):** Mendukung *constraint* tingkat **Basic**, **Intermediate**, dan **Advanced** (plus *stub* **Insane** & **Extreme** untuk *update* mendatang) dengan konsistensi resep `(B, I, A)` di seluruh grup aktif.
-- **Standar Tie-Breaker Resmi FIFA:** `Points → Goal Difference (GD) → Goals For (GF) → Head-to-Head (2 & 3+ tim) → FIFA Rank`.
-- **Ekonomi Koin Progres, Auto-Resolve & Surrender:**
-  - Raih **Rescore Coins** saat menuntaskan level atau meningkatkan bintang (`1★ → 2★ → 3★`).
-  - Gunakan koin untuk **Auto-Resolve** (tombol reset skor terkunci setelah dipakai).
-  - Tersedia tombol **Surrender** gratis untuk langsung melihat kunci jawaban tanpa hadiah koin maupun bintang progres.
-- **Fitur Bagikan Hasil & Deep-Link (`?s=<scenarioId>`):** Bagikan kartu hasil anti-*spoiler* ala Wordle via *Web Share API* / *Clipboard* yang langsung mengarahkan teman ke skenario yang sama.
-- **Bilingual (`EN` / `ID`) & Dual Theme (*Dark Pitch* & *Light Mode*):** Ditenagai palet khusus Rescore (`#101615` Dark Pitch, `#c5f65c` Electric Lime, `#ffc36b` Upset Amber, `#ff8e83` Danger Red) dengan penyimpanan progres otomatis di `localStorage`.
+- **16 International Scenarios + 1-Minute Interactive Tutorial:** Spans 6 difficulty tiers (*Beginner*, *Rookie*, *Skilled*, *Pro*, *Expert*, and *Reality-Changer*) across WC 2026 Asian Qualifiers (6 teams, 30 matches), World Cup 2022, World Cup 2018, Euro 2024, AFC Asian Cup 2023, Copa America 2024, AFCON 2023, and CONCACAF Gold Cup 2023.
+- **Dynamic Reality Cost System:** Unaltered real-life scores cost `0`. Edited matches calculate cost from:
+  - **Upset / Draw Cost** based on FIFA ranking gaps (including knockout penalty shootouts).
+  - **Margin Tax** for extreme goal counts (> 3 goals) and underdog margin multipliers.
+  - **History Shift Cost** based on total goal deviation from the real score ($\Delta\text{Goals} \times 3$).
+- **5-Tier Constraint Engine (65 Objective Types):** Supports **Basic**, **Intermediate**, and **Advanced** rules (plus **Insane** & **Extreme** stubs for future updates) with consistent `(B, I, A)` recipes across playable groups.
+- **Official FIFA Tie-Breakers:** `Points → Goal Difference (GD) → Goals For (GF) → Head-to-Head (2 & 3+ teams) → FIFA Rank`.
+- **Progress Coins, Auto-Resolve & Surrender:**
+  - Earn **Rescore Coins** when clearing levels or upgrading your star rating (`1★ → 2★ → 3★`).
+  - Spend coins on **Auto-Resolve** to apply a verified 3★ solution (score reset locks once used).
+  - Use **Surrender** for free to reveal the solution immediately with `0` coins and no star progress.
+- **Spoiler-Free Share Card & Deep-Links (`?s=<scenarioId>`):** Share a compact Wordle-style summary via Web Share API or Clipboard with a direct link to the exact scenario.
+- **Bilingual (`EN` / `ID`) & Dual Theme (*Dark Pitch* & *Light Mode*):** Styled with the custom Rescore palette (`#101615` Dark Pitch, `#c5f65c` Electric Lime, `#ffc36b` Upset Amber, `#ff8e83` Danger Red) and persistent `localStorage` saves.
 
 ---
 
-## Tingkat Kesulitan & Skenario
+## Difficulty Tiers & Scenarios
 
-| Kesulitan | Format Turnamen | Jumlah Level |
+| Difficulty | Tournament Format | Levels |
 | :--- | :--- | :---: |
-| **Tutorial** | 1 Grup · 1 Laga Terbuka (Panduan 1 Menit) | `1` |
-| **Beginner** | 1 Grup (`2–3 Basic`) | `4` |
-| **Rookie** | 1–2 Grup (`Basic + Intermediate`) | `4` |
-| **Skilled** | 2–4 Grup (`Multi Basic + Intermediate`) | `3` |
-| **Pro** | Full Turnamen 8 Grup (`3–5 Aktif + Terkunci`) + Knockout | `2` |
-| **Expert** | Full Turnamen 8 Grup (Semua Aktif) + Knockout | `2` |
-| **Reality-Changer** | Full Turnamen 8 Grup (`1B+3I+2A` per Grup & KO, 54 Syarat) | `1` |
+| **Tutorial** | 1 Group · 1 Editable Match (1-Minute Guided Intro) | `1` |
+| **Beginner** | 1 Group (`2–3 Basic`) | `4` |
+| **Rookie** | 1–2 Groups (`Basic + Intermediate`) | `4` |
+| **Skilled** | 2–4 Groups (`Multi Basic + Intermediate`) | `3` |
+| **Pro** | Full 8-Group Tournament (`3–5 Playable + Locked`) + Knockout | `2` |
+| **Expert** | Full 8-Group Tournament (All Playable) + Knockout | `2` |
+| **Reality-Changer** | Full 8-Group Tournament (`1B+3I+2A` per Group & KO, 54 Objectives) | `1` |
 
 ---
 
 ## Tech Stack
 
 - **Framework:** React 19 + TypeScript + Vite 8
-- **Styling & Animasi:** Tailwind CSS v4 + Framer Motion + Lucide React + `flag-icons`
+- **Styling & Motion:** Tailwind CSS v4 + Framer Motion + Lucide React + `flag-icons`
 - **State & Audio:** Zustand + Immer + Howler.js
 - **Testing & Linting:** Vitest + Oxlint
 
 ---
 
-## Struktur Proyek
+## Project Structure
 
 ```text
 src/
-├── components/        # UI layar utama, standings, match cards, knockout, modals
-├── config/            # Konfigurasi 6 difficulty pools & ekonomi koin
-├── data/              # Katalog 61 negara, data PD 2018 & 2022, 16 skenario + tutorial
-├── engine/            # Standings FIFA, Knockout, Reality Cost, Objective Engine, Resolver
-├── i18n/              # Kamus EN/ID & generator label objektif dinamis
-├── store/             # Zustand + Immer store + persistensi localStorage
-├── types/             # Definisi tipe TypeScript (camelCase)
+├── components/        # Home screen, live standings, match cards, knockout bracket, modals
+├── config/            # 6 difficulty pool definitions & coin economy rules
+├── data/              # 61 national teams, WC 2018 & WC 2022 datasets, 16 scenarios + tutorial
+├── engine/            # FIFA standings, knockout resolver, Reality Cost, objective engine, solver
+├── i18n/              # EN/ID translations & dynamic objective label formatter
+├── store/             # Zustand + Immer store with localStorage persistence
+├── types/             # Core TypeScript interfaces (camelCase)
 └── utils/             # Audio SFX manager
 ```
 
 ---
 
-## Menjalankan Secara Lokal
+## Getting Started
 
 ```bash
-# 1. Install dependensi
+# 1. Install dependencies
 npm install
 
-# 2. Jalankan server development
+# 2. Start the development server
 npm run dev
 ```
 
-## Pengujian, Linting & Build Produksi
+## Testing, Linting & Production Build
 
 ```bash
-npm test        # Menjalankan 22 unit & integration tests (Vitest)
-npm run lint    # Cek kualitas kode (Oxlint)
-npm run build   # Type-check + bundle produksi ke folder dist/
-npm run preview # Pratinjau hasil build produksi secara lokal
+npm test        # Run all 22 unit & integration tests (Vitest)
+npm run lint    # Run static lint checks (Oxlint)
+npm run build   # Type-check & build production bundle into dist/
+npm run preview # Preview the production build locally
 ```
 
 ---
 
-## Deploy
+## Deployment
 
-Proyek ini adalah **static SPA** tanpa *backend* maupun *environment variables*. Sudah dilengkapi [`vercel.json`](./vercel.json) untuk *deployment* instan di Vercel (atau Cloudflare Pages / Netlify):
+Rescore is a **static SPA** with no backend or environment variables. It includes [`vercel.json`](./vercel.json) for zero-config deployment on Vercel (or Cloudflare Pages / Netlify):
 
 - **Build Command:** `npm run build`
 - **Output Directory:** `dist`
 
 ---
 
-## Roadmap Pasca-MVP
+## Post-MVP Roadmap
 
-- [ ] Autentikasi akun & sinkronisasi progres lintas perangkat
-- [ ] Mode **Daily Rescore** + *Daily Login Streak*
-- [ ] **Leaderboard** (*Lowest Reality Cost* & *Speedrun Timer Mode*)
-- [ ] Aktivasi *constraint* tier **Insane** & **Extreme** (trivia populasi, luas wilayah, bendera, PDB, dll.)
+- [ ] User authentication & cross-device cloud sync
+- [ ] **Daily Rescore** mode & daily login streaks
+- [ ] **Leaderboards** (*Lowest Reality Cost* & *Speedrun Timer Mode*)
+- [ ] Activate **Insane** & **Extreme** trivia constraint tiers (population, area, flag colors, GDP, etc.)
 
 ---
 
-## Dokumentasi Tambahan
+## Documentation
 
 - [Game Design Document (GDD)](./docs/GDD.md)
-- [Katalog Lengkap Skenario & Constraint](./docs/SCENARIOS_AND_CONSTRAINTS.md)
+- [Full Scenarios & Constraints Catalog](./docs/SCENARIOS_AND_CONSTRAINTS.md)
