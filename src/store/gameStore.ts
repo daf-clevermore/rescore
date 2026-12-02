@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import type {
+  DifficultyMode,
   GroupStandings,
   KnockoutState,
   MatchScore,
@@ -27,6 +28,97 @@ const currencyStorageKey = 'rescoreCoinsV1';
 const legacyCurrencyStorageKey = 'footballWhatIfCoinsV1';
 const languageStorageKey = 'rescoreLangV1';
 const themeStorageKey = 'rescoreThemeV1';
+const draftsStorageKey = 'rescoreDraftsV1';
+
+export interface ScenarioDraft {
+  scoresByMatchId: Record<string, MatchScore>;
+  activeGroupTab: string;
+  hasSurrendered: boolean;
+  hasAutoResolved: boolean;
+  updatedAt: string;
+}
+
+function loadSavedDrafts(): Record<string, ScenarioDraft> {
+  if (typeof window === 'undefined') return {};
+  try {
+    const raw = window.localStorage.getItem(draftsStorageKey);
+    if (!raw) return {};
+    return JSON.parse(raw) as Record<string, ScenarioDraft>;
+  } catch {
+    return {};
+  }
+}
+
+function saveDraftsToStorage(drafts: Record<string, ScenarioDraft>) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(draftsStorageKey, JSON.stringify(drafts));
+  } catch {
+    // Abaikan jika storage penuh atau private browsing
+  }
+}
+
+function hasAnyScoreDiff(
+  scenario: Scenario,
+  scores: Record<string, MatchScore>,
+): boolean {
+  for (const group of scenario.groups) {
+    for (const match of group.matches) {
+      const current = scores[match.id];
+      if (!current) continue;
+      if (
+        current.homeScore !== match.homeScore ||
+        current.awayScore !== match.awayScore
+      ) {
+        return true;
+      }
+    }
+  }
+  if (scenario.knockoutTemplate) {
+    for (const koMatch of scenario.knockoutTemplate) {
+      const current = scores[koMatch.id];
+      if (!current) continue;
+      if (
+        current.homeScore !== 0 ||
+        current.awayScore !== 0 ||
+        Boolean(current.penaltyWinnerId)
+      ) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function syncDraftInState(
+  state: {
+    draftsByScenarioId: Record<string, ScenarioDraft>;
+    activeGroupTab: string;
+    hasSurrendered: boolean;
+    hasAutoResolved: boolean;
+  },
+  scenario: Scenario,
+  scores: Record<string, MatchScore>,
+) {
+  const shouldKeepDraft =
+    hasAnyScoreDiff(scenario, scores) ||
+    state.hasSurrendered ||
+    state.hasAutoResolved;
+
+  if (shouldKeepDraft) {
+    state.draftsByScenarioId[scenario.id] = {
+      scoresByMatchId: cloneScores(scores),
+      activeGroupTab: state.activeGroupTab,
+      hasSurrendered: state.hasSurrendered,
+      hasAutoResolved: state.hasAutoResolved,
+      updatedAt: new Date().toISOString(),
+    };
+  } else {
+    delete state.draftsByScenarioId[scenario.id];
+  }
+
+  saveDraftsToStorage(state.draftsByScenarioId as Record<string, ScenarioDraft>);
+}
 
 function loadSavedProgress(): Record<string, ScenarioProgress> {
   if (typeof window === 'undefined') return {};
@@ -199,6 +291,7 @@ interface GameStore {
   history: Array<Record<string, MatchScore>>;
   historyIndex: number;
   progressByScenarioId: Record<string, ScenarioProgress>;
+  draftsByScenarioId: Record<string, ScenarioDraft>;
   rescoreCoins: number;
   soundEnabled: boolean;
   language: Language;
@@ -209,10 +302,14 @@ interface GameStore {
   showHowToPlayModal: boolean;
   showSurrenderModal: boolean;
   lastResult: SimulationResult | null;
+  scenarioListScrollY: number;
+  scenarioListFilter: 'ALL' | DifficultyMode;
 
   selectScenario: (scenarioId: string) => void;
   exitScenario: () => void;
   setActiveGroupTab: (tabId: string) => void;
+  setScenarioListScrollY: (scrollY: number) => void;
+  setScenarioListFilter: (filter: 'ALL' | DifficultyMode) => void;
   adjustScore: (matchId: string, side: 'home' | 'away', delta: number) => void;
   resetMatch: (matchId: string) => void;
   setPenaltyWinner: (matchId: string, teamId: string) => void;
@@ -248,6 +345,7 @@ export const useGameStore = create<GameStore>()(
     history: [],
     historyIndex: -1,
     progressByScenarioId: loadSavedProgress(),
+    draftsByScenarioId: loadSavedDrafts(),
     rescoreCoins: loadSavedCoins(),
     soundEnabled: initialSoundEnabled,
     language: loadSavedLanguage(),
@@ -258,29 +356,58 @@ export const useGameStore = create<GameStore>()(
     showHowToPlayModal: false,
     showSurrenderModal: false,
     lastResult: null,
+    scenarioListScrollY: 0,
+    scenarioListFilter: 'ALL',
 
     selectScenario: scenarioId => {
       const scenario = scenariosMap[scenarioId];
       if (!scenario) return;
 
-      const initialScores = createInitialScores(scenario);
-      const computed = computeDerivedState(scenario, initialScores);
+      const capturedScrollY =
+        typeof window !== 'undefined' ? window.scrollY : 0;
 
+      const baseScores = createInitialScores(scenario);
       const firstPlayableGroup =
         scenario.groups.find(group => !group.isLocked) ?? scenario.groups[0];
+      const defaultTab = firstPlayableGroup?.groupId ?? 'KNOCKOUT';
 
       set(state => {
+        if (!state.activeScenarioId) {
+          state.scenarioListScrollY = capturedScrollY;
+        }
+
+        const savedDraft = state.draftsByScenarioId[scenarioId];
+        const mergedScores: Record<string, MatchScore> = cloneScores(baseScores);
+        if (savedDraft?.scoresByMatchId) {
+          for (const [matchId, savedScore] of Object.entries(savedDraft.scoresByMatchId)) {
+            if (mergedScores[matchId] && savedScore) {
+              mergedScores[matchId] = {
+                homeScore: savedScore.homeScore,
+                awayScore: savedScore.awayScore,
+                penaltyWinnerId: savedScore.penaltyWinnerId ?? null,
+              };
+            }
+          }
+        }
+
+        const hasValidSavedTab =
+          savedDraft?.activeGroupTab &&
+          ((savedDraft.activeGroupTab === 'KNOCKOUT' && Boolean(scenario.knockoutTemplate)) ||
+            scenario.groups.some(group => group.groupId === savedDraft.activeGroupTab));
+
+        const computed = computeDerivedState(scenario, mergedScores);
+
         state.activeScenarioId = scenarioId;
-        state.activeGroupTab = firstPlayableGroup?.groupId ?? 'KNOCKOUT';
-        state.scoresByMatchId = initialScores;
+        state.activeGroupTab = hasValidSavedTab ? savedDraft.activeGroupTab : defaultTab;
+        state.scoresByMatchId = mergedScores;
         state.groupStandings = computed.groupStandings;
         state.knockoutState = computed.knockoutState;
         state.realityCost = computed.realityCost;
         state.evaluation = computed.evaluation;
-        state.history = [cloneScores(initialScores)];
+        state.history = [cloneScores(mergedScores)];
         state.historyIndex = 0;
-        state.hasSurrendered = false;
-        state.hasAutoResolved = false;
+        state.hasSurrendered = Boolean(savedDraft?.hasSurrendered);
+        state.hasAutoResolved = Boolean(savedDraft?.hasAutoResolved);
         state.showResultModal = false;
         state.showSurrenderModal = false;
         state.lastResult = null;
@@ -309,6 +436,22 @@ export const useGameStore = create<GameStore>()(
     setActiveGroupTab: tabId => {
       set(state => {
         state.activeGroupTab = tabId;
+        if (state.activeScenarioId && state.draftsByScenarioId[state.activeScenarioId]) {
+          state.draftsByScenarioId[state.activeScenarioId].activeGroupTab = tabId;
+          saveDraftsToStorage(state.draftsByScenarioId as Record<string, ScenarioDraft>);
+        }
+      });
+    },
+
+    setScenarioListScrollY: scrollY => {
+      set(state => {
+        state.scenarioListScrollY = Math.max(0, scrollY);
+      });
+    },
+
+    setScenarioListFilter: filter => {
+      set(state => {
+        state.scenarioListFilter = filter;
       });
     },
 
@@ -358,6 +501,7 @@ export const useGameStore = create<GameStore>()(
         state.knockoutState = computed.knockoutState;
         state.realityCost = computed.realityCost;
         state.evaluation = computed.evaluation;
+        syncDraftInState(state, scenario, snapshot);
 
         const nextIsUpset = computed.realityCost.matchCosts[matchId]?.isUpset ?? false;
         if (!prevWasUpset && nextIsUpset) {
@@ -416,6 +560,7 @@ export const useGameStore = create<GameStore>()(
         state.knockoutState = computed.knockoutState;
         state.realityCost = computed.realityCost;
         state.evaluation = computed.evaluation;
+        syncDraftInState(state, scenario, snapshot);
       });
 
       if (changed) soundManager.playTick();
@@ -454,6 +599,7 @@ export const useGameStore = create<GameStore>()(
         state.knockoutState = computed.knockoutState;
         state.realityCost = computed.realityCost;
         state.evaluation = computed.evaluation;
+        syncDraftInState(state, scenario, snapshot);
 
         const nextIsUpset = computed.realityCost.matchCosts[matchId]?.isUpset ?? false;
         if (!prevWasUpset && nextIsUpset) {
@@ -497,6 +643,7 @@ export const useGameStore = create<GameStore>()(
         state.realityCost = computed.realityCost;
         state.evaluation = computed.evaluation;
         state.hasAutoResolved = true;
+        syncDraftInState(state, scenario, snapshot);
         didResolve = true;
       });
 
@@ -528,6 +675,7 @@ export const useGameStore = create<GameStore>()(
         state.evaluation = computed.evaluation;
         state.hasSurrendered = true;
         state.showSurrenderModal = false;
+        syncDraftInState(state, scenario, snapshot);
         state.lastResult = {
           stars: 0,
           totalCost: computed.realityCost.totalCost,
@@ -565,6 +713,7 @@ export const useGameStore = create<GameStore>()(
         state.showResultModal = false;
         state.showSurrenderModal = false;
         state.lastResult = null;
+        syncDraftInState(state, scenario, initialScores);
         didReset = true;
       });
       if (didReset) soundManager.playTick();
@@ -585,6 +734,7 @@ export const useGameStore = create<GameStore>()(
         state.knockoutState = computed.knockoutState;
         state.realityCost = computed.realityCost;
         state.evaluation = computed.evaluation;
+        syncDraftInState(state, scenario, snapshot);
       });
       soundManager.playTick();
     },
@@ -609,6 +759,7 @@ export const useGameStore = create<GameStore>()(
         state.knockoutState = computed.knockoutState;
         state.realityCost = computed.realityCost;
         state.evaluation = computed.evaluation;
+        syncDraftInState(state, scenario, snapshot);
       });
       soundManager.playTick();
     },

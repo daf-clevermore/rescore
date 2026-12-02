@@ -12,7 +12,7 @@ export const realityChangerScenarios: Scenario[] = [
     difficulty: 'REALITY_CHANGER',
     title: 'Piala Dunia 2022: Sutradara Semesta',
     description:
-      'Tantangan puncak! Kendalikan seluruh 8 grup (masing-masing 1B+3I+2A) dan babak gugur (1B+3I+2A) dengan total 54 syarat independen tanpa duplikasi.',
+      'Tantangan puncak! Kendalikan seluruh 8 grup Piala Dunia 2022 dan babak gugur dengan 54 syarat sekaligus dalam satu budget super ketat.',
     maxRealityBudget: 320,
     starThresholds: {
       threeStars: 170,

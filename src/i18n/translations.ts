@@ -23,6 +23,7 @@ export interface Translations {
   coinLabel: string;
   coinShort: string;
   filterAll: string;
+  draftBadge: string;
   objectivesUnit: string;
   maxCostLabel: (max: number) => string;
   footerTieBreaker: string;
@@ -166,6 +167,7 @@ const idTranslations: Translations = {
   coinLabel: 'Koin Rescore',
   coinShort: 'Koin',
   filterAll: 'Semua',
+  draftBadge: 'Berjalan',
   objectivesUnit: 'Syarat',
   maxCostLabel: max => `Maks ${max} Cost`,
   footerTieBreaker:
@@ -307,12 +309,12 @@ const idTranslations: Translations = {
   htpClose: 'Mengerti, Ayo Main!',
 
   difficultySummaries: {
-    BEGINNER: '1 Grup · 2–3 Basic',
-    ROOKIE: '1–2 Grup · Basic + Intermediate',
-    SKILLED: '2–4 Grup · Multi Basic + Intermediate',
+    BEGINNER: '1 Grup · Tantangan Dasar',
+    ROOKIE: '1–2 Grup · Duel & Margin Gol',
+    SKILLED: '2–4 Grup · Multi-Grup Satu Budget',
     PRO: 'Full Turnamen (3–5 Grup Aktif + Terkunci) + KO',
     EXPERT: 'Full Turnamen (8 Grup Aktif) + KO',
-    REALITY_CHANGER: 'Full Turnamen · 1B+3I+2A / Grup & KO',
+    REALITY_CHANGER: 'Full Turnamen · 54 Syarat Ekstrem',
   },
 };
 
@@ -332,6 +334,7 @@ const enTranslations: Translations = {
   coinLabel: 'Rescore Coins',
   coinShort: 'Coins',
   filterAll: 'All',
+  draftBadge: 'In Progress',
   objectivesUnit: 'Objectives',
   maxCostLabel: max => `Max ${max} Cost`,
   footerTieBreaker:
@@ -473,12 +476,12 @@ const enTranslations: Translations = {
   htpClose: 'Got It, Let’s Play!',
 
   difficultySummaries: {
-    BEGINNER: '1 Group · 2–3 Basic',
-    ROOKIE: '1–2 Groups · Basic + Intermediate',
-    SKILLED: '2–4 Groups · Multi Basic + Intermediate',
+    BEGINNER: '1 Group · Core Objectives',
+    ROOKIE: '1–2 Groups · Matchups & Margins',
+    SKILLED: '2–4 Groups · Shared Budget',
     PRO: 'Full Tournament (3–5 Playable Groups + Locked) + KO',
     EXPERT: 'Full Tournament (All 8 Groups Playable) + KO',
-    REALITY_CHANGER: 'Full Tournament · 1B+3I+2A per Group & KO',
+    REALITY_CHANGER: 'Full Tournament · 54 Extreme Objectives',
   },
 };
 
@@ -551,7 +554,7 @@ const scenarioEnMap: Record<string, ScenarioLocalizedText> = {
   'skilled-01-underdog-wave': {
     title: 'Underdog Wave',
     description:
-      'WC 2022 Groups C, F & H. Orchestrate three simultaneous underdog runs across three groups — every group shares the exact same Basic + Intermediate recipe.',
+      'WC 2022 Groups C, F & H. Orchestrate three simultaneous underdog runs across three groups under a single shared Reality Cost budget.',
     groupLabels: { C: 'Group C', F: 'Group F', H: 'Group H' },
   },
   'skilled-02-afcon2023-giant-killers': {
@@ -584,7 +587,7 @@ const scenarioEnMap: Record<string, ScenarioLocalizedText> = {
   'expert-01-wc2022-masterplan': {
     title: 'WC 2022: Full Masterplan',
     description:
-      'Full World Cup 2022 with all 8 groups unlocked plus the 15-match Knockout stage (36 total objectives). Balance Basic, Intermediate & Advanced FIFA-rank rules across the globe.',
+      'Full World Cup 2022 with all 8 groups unlocked plus the 15-match Knockout stage (36 total objectives). Juggle standings, upsets, and FIFA-rank twists across the entire tournament.',
   },
   'expert-02-wc2018-total-chaos': {
     title: 'WC 2018: Russian Anomaly',
@@ -594,7 +597,7 @@ const scenarioEnMap: Record<string, ScenarioLocalizedText> = {
   'reality-changer-01-wc2022-apex': {
     title: 'WC 2022: Architect of Reality',
     description:
-      'The ultimate test — all 8 World Cup 2022 groups plus Knockout with 54 simultaneous objectives (1B+3I+2A per group & KO). Rewrite football history on a razor-thin budget.',
+      'The ultimate test — all 8 World Cup 2022 groups plus Knockout with 54 simultaneous objectives. Rewrite football history on a razor-thin budget.',
   },
 };
 

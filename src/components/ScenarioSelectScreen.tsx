@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect } from 'react';
 import {
   CheckCircle2,
   ChevronRight,
@@ -23,25 +23,35 @@ import {
   getScenarioLocalizedText,
   getTranslations,
 } from '../i18n/translations';
-import type { DifficultyMode } from '../types';
 import Tooltip from './Tooltip';
-
-type FilterMode = 'ALL' | DifficultyMode;
 
 const ScenarioSelectScreen: React.FC = () => {
   const selectScenario = useGameStore(state => state.selectScenario);
   const progressByScenarioId = useGameStore(state => state.progressByScenarioId);
+  const draftsByScenarioId = useGameStore(state => state.draftsByScenarioId);
   const rescoreCoins = useGameStore(state => state.rescoreCoins);
   const soundEnabled = useGameStore(state => state.soundEnabled);
   const language = useGameStore(state => state.language);
   const theme = useGameStore(state => state.theme);
+  const filter = useGameStore(state => state.scenarioListFilter);
+  const scenarioListScrollY = useGameStore(state => state.scenarioListScrollY);
+  const setFilter = useGameStore(state => state.setScenarioListFilter);
   const toggleSound = useGameStore(state => state.toggleSound);
   const toggleLanguage = useGameStore(state => state.toggleLanguage);
   const toggleTheme = useGameStore(state => state.toggleTheme);
   const openHowToPlayModal = useGameStore(state => state.openHowToPlayModal);
 
-  const [filter, setFilter] = useState<FilterMode>('ALL');
   const t = getTranslations(language);
+
+  // Kembalikan posisi scroll terakhir saat kembali dari halaman skenario
+  useLayoutEffect(() => {
+    if (typeof window === 'undefined' || scenarioListScrollY <= 0) return;
+    window.scrollTo({ top: scenarioListScrollY, behavior: 'instant' });
+    const frameId = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: scenarioListScrollY, behavior: 'instant' });
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, [scenarioListScrollY]);
 
   const filteredScenarios =
     filter === 'ALL'
@@ -229,6 +239,7 @@ const ScenarioSelectScreen: React.FC = () => {
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           {filteredScenarios.map(scenario => {
             const progress = progressByScenarioId[scenario.id];
+            const hasDraft = Boolean(draftsByScenarioId[scenario.id]) && !progress?.completed;
             const bestStars = progress?.bestStars ?? 0;
             const diffMeta = difficultyConfigMap[scenario.difficulty];
             const localized = getScenarioLocalizedText(scenario, language);
@@ -247,11 +258,18 @@ const ScenarioSelectScreen: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${diffMeta.badgeClassName}`}
-                    >
-                      {diffMeta.label}
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold ${diffMeta.badgeClassName}`}
+                      >
+                        {diffMeta.label}
+                      </span>
+                      {hasDraft && (
+                        <span className="rounded-full border border-upset-ink/25 bg-upset-amber/20 px-2 py-0.5 text-[10px] font-semibold text-upset-ink dark:border-upset-amber/35 dark:bg-upset-amber/12 dark:text-upset-amber">
+                          {t.draftBadge}
+                        </span>
+                      )}
+                    </div>
 
                     <div className="flex items-center gap-0.5">
                       {[1, 2, 3].map(starIndex => (

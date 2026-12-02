@@ -83,6 +83,7 @@ function App() {
     const url = new URL(window.location.href);
     if (activeScenarioId) {
       url.searchParams.set('s', activeScenarioId);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     } else {
       url.searchParams.delete('s');
     }

@@ -13,7 +13,7 @@ export const proScenarios: Scenario[] = [
     difficulty: 'PRO',
     title: 'Piala Dunia 2022: Empat Grup Terbuka',
     description:
-      'Grup A, B, D, dan F terkunci pada hasil asli turnamen. Kendalikan Grup C, E, G, dan H (masing-masing 2B+1I+1A) lalu atur babak gugur hingga Final!',
+      'Grup A, B, D, dan F terkunci pada hasil asli turnamen. Kendalikan Grup C, E, G, dan H lalu atur babak gugur hingga Final!',
     maxRealityBudget: 240,
     starThresholds: {
       threeStars: 120,
@@ -233,7 +233,7 @@ export const proScenarios: Scenario[] = [
     difficulty: 'PRO',
     title: 'Piala Dunia 2018: Melawan Kutukan Juara',
     description:
-      'Grup A, B, C, E, dan G terkunci pada hasil asli PD 2018. Kendalikan Grup D, F, dan H (2B+2I+1A) untuk mematahkan kutukan juara bertahan GER dan antarkan CRO juara!',
+      'Grup A, B, C, E, dan G terkunci pada hasil asli PD 2018. Kendalikan Grup D, F, dan H untuk mematahkan kutukan juara bertahan GER dan antarkan CRO juara!',
     maxRealityBudget: 310,
     starThresholds: {
       threeStars: 195,

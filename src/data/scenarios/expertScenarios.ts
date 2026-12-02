@@ -13,7 +13,7 @@ export const expertScenarios: Scenario[] = [
     difficulty: 'EXPERT',
     title: 'Piala Dunia 2022: Masterplan Penuh',
     description:
-      'Semua 8 grup Piala Dunia 2022 terbuka! Penuhi 4 syarat independen (2B+1I+1A) di setiap grup A–H termasuk kejutan juara grup rank FIFA terendah di Grup H, lalu rancang babak gugur hingga Final non-Eropa.',
+      'Semua 8 grup Piala Dunia 2022 terbuka! Penuhi seluruh target di Grup A–H termasuk kejutan juara grup rank FIFA terendah di Grup H, lalu rancang babak gugur hingga Final non-Eropa.',
     maxRealityBudget: 300,
     starThresholds: {
       threeStars: 168,

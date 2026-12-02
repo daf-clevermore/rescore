@@ -13,7 +13,7 @@ export const skilledScenarios: Scenario[] = [
     difficulty: 'SKILLED',
     title: 'Gelombang Kuda Hitam',
     description:
-      'Bagi budget ke 3 grup (C, F, H) dengan pola 2B+1I per grup: loloskan KSA sambil menjatuhkan POL, jaga MAR di puncak dengan BEL di posisi 3, dan bawa GHA lolos sambil menahan URU di 2 poin.',
+      'Bagi budget ke 3 grup (C, F, H) sekaligus: loloskan KSA sambil menjatuhkan POL, jaga MAR di puncak dengan BEL di posisi 3, dan bawa GHA lolos sambil menahan URU di 2 poin.',
     maxRealityBudget: 190,
     starThresholds: {
       threeStars: 98,

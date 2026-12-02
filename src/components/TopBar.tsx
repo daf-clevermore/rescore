@@ -23,7 +23,7 @@ import {
 import { useGameStore } from '../store/gameStore';
 import { buildTeamsMap, scenariosMap, tutorialScenarioId } from '../data/scenarios';
 import { economyConfig } from '../config/economyConfig';
-import { constraintTierMeta, difficultyConfigMap } from '../config/difficultyConfig';
+import { difficultyConfigMap } from '../config/difficultyConfig';
 import { getScenarioLocalizedText, getTranslations } from '../i18n/translations';
 import {
   formatObjectiveLabel,
@@ -366,7 +366,6 @@ const TopBar: React.FC = () => {
         {/* Baris 4: Objective Tracker Ringkas */}
         <div className="mt-2 flex flex-wrap items-center gap-1.5">
           {visibleObjectives.map(obj => {
-            const tierMeta = constraintTierMeta[obj.tier];
             const displayLabel = formatObjectiveLabel(
               objectivesById[obj.objectiveId],
               obj.label,
@@ -389,12 +388,6 @@ const TopBar: React.FC = () => {
                 ) : (
                   <Circle className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-pitch-700" />
                 )}
-                <span
-                  title={t.tierTooltip(tierMeta.label)}
-                  className={`font-mono-num shrink-0 rounded border px-1 py-0.5 text-[9px] font-bold leading-none ${tierMeta.badgeClassName}`}
-                >
-                  {tierMeta.code}
-                </span>
                 <span className="truncate font-medium">{displayLabel}</span>
                 <span
                   className={`hidden shrink-0 text-[11px] sm:inline ${
@@ -432,7 +425,6 @@ const TopBar: React.FC = () => {
           <div className="mt-2 max-h-52 overflow-y-auto rounded-xl border border-pitch-200 bg-pitch-50/95 p-2.5 dark:border-pitch-800 dark:bg-pitch-900/95">
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-3">
               {evaluation.objectiveResults.map(obj => {
-                const tierMeta = constraintTierMeta[obj.tier];
                 const displayLabel = formatObjectiveLabel(
                   objectivesById[obj.objectiveId],
                   obj.label,
@@ -453,11 +445,6 @@ const TopBar: React.FC = () => {
                     ) : (
                       <Circle className="h-3 w-3 shrink-0 text-zinc-400 dark:text-pitch-700" />
                     )}
-                    <span
-                      className={`font-mono-num shrink-0 rounded border px-1 py-0.5 text-[8px] font-bold leading-none ${tierMeta.badgeClassName}`}
-                    >
-                      {tierMeta.code}
-                    </span>
                     <span className="truncate">{displayLabel}</span>
                   </div>
                 );

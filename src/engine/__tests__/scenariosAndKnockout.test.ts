@@ -209,4 +209,26 @@ describe('integrasi 6 tingkat kesulitan, konsistensi pool constraint, & Auto-Res
 
     useGameStore.getState().exitScenario();
   });
+
+  it('auto-save draft mempertahankan skor editan saat keluar lalu membuka ulang skenario, dan bersih saat Reset', () => {
+    const scenarioId = 'beginner-02-cameroon-fortress';
+    useGameStore.getState().selectScenario(scenarioId);
+    const originalScore = { ...useGameStore.getState().scoresByMatchId.bg4 };
+
+    useGameStore.getState().adjustScore('bg4', 'home', 2);
+    const editedScore = { ...useGameStore.getState().scoresByMatchId.bg4 };
+    expect(editedScore.homeScore).toBe(originalScore.homeScore + 2);
+    expect(useGameStore.getState().draftsByScenarioId[scenarioId]).toBeDefined();
+
+    // Keluar lalu masuk lagi -> skor editan harus tetap tersimpan
+    useGameStore.getState().exitScenario();
+    useGameStore.getState().selectScenario(scenarioId);
+    expect(useGameStore.getState().scoresByMatchId.bg4).toEqual(editedScore);
+
+    // Reset menghapus draft dan mengembalikan skor asli
+    useGameStore.getState().resetScenario();
+    expect(useGameStore.getState().scoresByMatchId.bg4).toEqual(originalScore);
+    expect(useGameStore.getState().draftsByScenarioId[scenarioId]).toBeUndefined();
+    useGameStore.getState().exitScenario();
+  });
 });
